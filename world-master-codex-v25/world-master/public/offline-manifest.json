@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "2bbf5801a4feab861272",
+  "version": "bfdd4bed6c72028d7676",
   "packs": {
     "core": [
       {
@@ -10,8 +10,8 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 393,
-        "sha256": "d1bfba76461a319fbce13c5acb0d4c369ccb98ffde1a45403a7ac41b927e6b8a"
+        "bytes": 502,
+        "sha256": "f1e81b5c6fd43046ec43a333350e71d00a2ebc0389b7b6dae2f34e1944d63f8f"
       },
       {
         "url": "/app.js",
@@ -25,8 +25,8 @@
       },
       {
         "url": "/assets/country-info.json",
-        "bytes": 101984,
-        "sha256": "7dd590f60ce79e6d5a2347d99844a07feaa10e2d05e3a18a80941d42ed398ebc"
+        "bytes": 102125,
+        "sha256": "c2ed76f12a25487a7b5bf29296c37c3a25c6a26d2d6f5f1f835d338248c64162"
       },
       {
         "url": "/assets/data.json",
