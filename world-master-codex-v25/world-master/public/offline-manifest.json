@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "bc91161e6735ac04c543",
+  "version": "2bbf5801a4feab861272",
   "packs": {
     "core": [
       {
@@ -10,13 +10,13 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 423,
-        "sha256": "ad26d8cdfccb516b02344754ce90c29e443b9df9dd680abeb7bfa4f626898f8e"
+        "bytes": 393,
+        "sha256": "d1bfba76461a319fbce13c5acb0d4c369ccb98ffde1a45403a7ac41b927e6b8a"
       },
       {
         "url": "/app.js",
-        "bytes": 108805,
-        "sha256": "65c84d698f3c7f2efde4cbbe55ac403b1dc9505742692db26adb053d341a8b73"
+        "bytes": 109207,
+        "sha256": "46b210cd4ba0ea3f71beda996bd7e4c25160603d57e7a967fd9bc392621b2f76"
       },
       {
         "url": "/assets/capitals.json",
@@ -1355,8 +1355,8 @@
       },
       {
         "url": "/expansion.js",
-        "bytes": 52830,
-        "sha256": "a666c57bb845e00dcc4f8cdb3417e43ac19203de47d3c795d78bd4cb07316769"
+        "bytes": 53244,
+        "sha256": "9f43f010563f761995ae1c28842362baa181312dc2a1b7b0626607db805bf812"
       },
       {
         "url": "/handwriting.js",
@@ -1480,8 +1480,8 @@
       },
       {
         "url": "/rankings.js",
-        "bytes": 14764,
-        "sha256": "bdc04c7127af31a9a1e3c5b3b67e6343bb4d0932d3b9ea8447d7f5b3cbc4ac83"
+        "bytes": 15310,
+        "sha256": "72db0b7627a5ac6698968f18fca80697dce1d6574b647d642a127311c1853b2e"
       },
       {
         "url": "/style.css",
