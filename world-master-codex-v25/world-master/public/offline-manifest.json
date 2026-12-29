@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "27bf609a4af1be1f4803",
+  "version": "5ee2cad13807f8d85176",
   "packs": {
     "core": [
       {
@@ -10,8 +10,8 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 405,
-        "sha256": "0efa6a99ac9a2674c0daccbfb0d6a841e0d8c98113865b23ad81d10d2d601718"
+        "bytes": 425,
+        "sha256": "37a3589fa1347ba12fc257434d57035f0847b7069759301aae6ff6cd1783e544"
       },
       {
         "url": "/app.js",
@@ -1470,13 +1470,13 @@
       },
       {
         "url": "/player-security.js",
-        "bytes": 42918,
-        "sha256": "46e3e2212d7fd260700156d03245e517335c8f1a4c4c46526cbd0f91f5fdd5dd"
+        "bytes": 42937,
+        "sha256": "ec7f2af84a7f6eb43a495194e6a5449143d910473af1c9ca0f08ba0ab90c3c17"
       },
       {
         "url": "/players.js",
-        "bytes": 27913,
-        "sha256": "e6cd7ebc1ebff45bbf8f0929728f95e9e6d235a96463deeb94df3a2804b3d9b1"
+        "bytes": 28689,
+        "sha256": "fe1a48e24042cc88c0e34f0fe0176a77995a5f6b1d2829eb01df8fff735616cb"
       },
       {
         "url": "/rankings.js",
