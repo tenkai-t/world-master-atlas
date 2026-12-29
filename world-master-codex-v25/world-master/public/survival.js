@@ -90,7 +90,7 @@ function survivalSetup(initial=survivalLastConfig||{content:'country',mode:'flag
   $('#svCountryLevel').parentElement.hidden=content!=='mixed';$('#svCategory').parentElement.hidden=content!=='terrain';$('#svKind').parentElement.hidden=content!=='heritage';
   const c=config();survivalLastConfig=c;let total=survivalEntries(c).length;$('#svBegin').disabled=true;
   $('#svPoolInfo').textContent=`対象 ${total}問（全問出題・重複なし）`;$('#svMessage').textContent='';
-  if(canOnline){try{const catalog=await survivalAPI('survival-catalog?config='+encodeURIComponent(JSON.stringify(c)),null,false);if(visit!==survivalVisit||seq!==sequence||!$('#svBegin'))return;if(catalog.condition.material!==WM_RELEASE.version)throw Error('教材が更新されています。アプリの更新を確認してください。');total=catalog.total;$('#svPoolInfo').textContent=`オンラインの対象 ${total}問（全問出題・重複なし）`;}catch(e){if(visit===survivalVisit&&seq===sequence&&$('#svMessage'))$('#svMessage').textContent=e.message;}}
+  if(canOnline){try{const catalog=await survivalAPI('survival-catalog?config='+encodeURIComponent(JSON.stringify(c)),null,false);if(visit!==survivalVisit||seq!==sequence||!$('#svBegin'))return;if(catalog.condition.material!==WM_RELEASE.version)throw Error('教材が更新されています。開始するとこの端末の記録になります。次回起動時にアプリが更新されます。');total=catalog.total;$('#svPoolInfo').textContent=`オンラインの対象 ${total}問（全問出題・重複なし）`;}catch(e){if(visit===survivalVisit&&seq===sequence&&$('#svMessage'))$('#svMessage').textContent=e.message;}}
   if(visit===survivalVisit&&seq===sequence&&$('#svBegin'))$('#svBegin').disabled=!total;
  };
  $('#survivalSetup').onchange=()=>void update();$('#survivalSetup').onsubmit=async e=>{e.preventDefault();const c=config();$('#svBegin').disabled=true;try{await survivalBegin(c);}catch(err){if($('#svMessage'))$('#svMessage').textContent=err.message;else survivalNotice(err);if($('#svBegin'))$('#svBegin').disabled=false;}};
@@ -108,7 +108,7 @@ async function survivalBegin(raw){
  const id=activePlayer?.id;
  if(survivalRefs()[id])throw Error('中断中のオンライン挑戦があります。開始画面から確認・再開してください。');
  let catalog=null;try{catalog=await survivalAPI('survival-catalog?config='+encodeURIComponent(JSON.stringify(c)),null,false);}catch{catalog=null;}
- if(catalog&&catalog.condition.material!==WM_RELEASE.version)throw Error('教材が更新されています。アプリを更新してから開始してください。');
+ if(catalog&&catalog.condition.material!==WM_RELEASE.version){survivalStartNotice='教材が更新されているため、この端末の記録として開始します。次回起動時にアプリが更新されます';survivalStart(c);return;}
  if(!catalog){survivalStartNotice='オンラインに接続できないため、この端末の記録として開始します';survivalStart(c);return;}
  try{await survivalStartOnline(c);}
  catch(e){let ref=null;try{ref=survivalRefs()[id];}catch{}if(ref)throw e;survivalStartNotice='オンラインに接続できないため、この端末の記録として開始します';survivalStart(c);}
