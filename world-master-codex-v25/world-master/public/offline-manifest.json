@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "18d2a336a4721ae09e06",
+  "version": "ad54244469396824bc55",
   "packs": {
     "core": [
       {
@@ -10,18 +10,23 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 708,
-        "sha256": "d859d3e023bfa2ba209d7d574d4a0442245264a214f7242b768a24a4975921bd"
+        "bytes": 534,
+        "sha256": "9857985ed5fd32ffaac8a6ba44564df8d94578bf884bbe01856d3fa21856369a"
       },
       {
         "url": "/app.js",
-        "bytes": 107708,
-        "sha256": "2915df6b521f18f06da5ae028ae5f96b062aa451249750dd9c513445bed23beb"
+        "bytes": 108805,
+        "sha256": "65c84d698f3c7f2efde4cbbe55ac403b1dc9505742692db26adb053d341a8b73"
       },
       {
         "url": "/assets/capitals.json",
         "bytes": 190122,
         "sha256": "a05f3b43de525ef614443256908ee35b242b3ede6fab4cb25b26e856a54ef463"
+      },
+      {
+        "url": "/assets/country-info.json",
+        "bytes": 101984,
+        "sha256": "7dd590f60ce79e6d5a2347d99844a07feaa10e2d05e3a18a80941d42ed398ebc"
       },
       {
         "url": "/assets/data.json",
@@ -1350,8 +1355,8 @@
       },
       {
         "url": "/expansion.js",
-        "bytes": 51435,
-        "sha256": "95811a09fa544484fb846d8cb8fc2ae904c581acd28bdac5719813bcf756510e"
+        "bytes": 51462,
+        "sha256": "1068167a2fe34f2edbada68cec6ebfa6059df9784cc798184d409b6042ee151f"
       },
       {
         "url": "/handwriting.js",
@@ -1490,8 +1495,8 @@
       },
       {
         "url": "/survival.js",
-        "bytes": 36757,
-        "sha256": "fa4d5c2ac9db150be37f5811d1aa48b1acbb23ada4f8c63d0b38dd5ba080dab0"
+        "bytes": 36341,
+        "sha256": "263b63e7b90dca3594c73dabe8151b061e9177d29218f562bc9069faa20d128b"
       }
     ],
     "photos": [
