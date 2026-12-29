@@ -63,7 +63,7 @@ const setSel = (x, id, value) => { const s = x.w.document.querySelector(id); s.v
   x.e("expandedSetup('capital','capitalName')");
   setSel(x, '#practice', 'survival'); form().onchange();
   assert.deepEqual(opts(x, '#level'), ['countryStates', 'advanced']);
-  assert.deepEqual([...x.w.document.querySelector('#level').options].map(o => o.textContent), ['マスター', 'グランドマスター']);
+  assert.deepEqual([...x.w.document.querySelector('#level').options].map(o => o.textContent), ['マスター（210件）', 'グランドマスター（263件）']);
   assert.deepEqual(opts(x, '#mode'), ['capitalName']);
   setSel(x, '#practice', 'test'); form().onchange();
   assert.equal(opts(x, '#level').length, 6);
