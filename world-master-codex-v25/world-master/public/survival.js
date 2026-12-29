@@ -204,11 +204,11 @@ async function survivalFinishOnline(){const r=survivalOnline;if(!r||!r.done||act
 }
 function survivalRankTable(rows){if(!rows.length)return '<p>まだ記録がありません。</p>';const top=rows.filter(r=>(r.rank||1+rows.filter(x=>x.right>r.right).length)<=10);return `<div class="tableScroll"><table class="rankingTable"><thead><tr><th>順位</th><th>プレイヤー</th><th>連続正解</th><th>達成日</th></tr></thead><tbody>${top.map((r,i)=>`<tr class="${r.mine?'mine':''}"><td>${r.rank||1+rows.filter(x=>x.right>r.right).length}</td><td>${esc(r.icon||'🌱')} ${esc(r.name)}${r.mine?'（自分）':''}</td><td>${r.right} / ${r.total}${r.reason==='complete'||r.complete?' ★全問制覇':''}</td><td>${new Date(r.at).toLocaleDateString('ja-JP')}</td></tr>`).join('')}</tbody></table></div>`;}
 let survivalPanelCfg=null,survivalPanelKey=null;
-function survivalRankings(tab='online',cfg,boardKey){if(!activePlayer||!playerAccess())return;if(cfg)survivalPanelCfg=cfg;survivalPanelKey=boardKey||null;rankKind='survival';rankScope=tab;rankings();const sec=$('#rankViewSection');if(sec&&typeof sec.scrollIntoView==='function')sec.scrollIntoView();}
-function survivalRankPanel(){
- const tab=rankScope,cfg=survivalPanelCfg||survivalLastConfig||{content:'country',mode:'flag',level:'countryMaster',region:'世界全体',input:'choice'},boardKey=survivalPanelKey,panel=$('#rankingPanel');
+function survivalRankings(tab='online',cfg,boardKey){if(!activePlayer||!playerAccess())return;if(cfg)survivalPanelCfg=cfg;survivalPanelKey=boardKey||null;rankKind='survival';rankScope=tab;rankView=tab==='personal'?'mine':'everyone';rankings();const sec=$('#rankViewSection');if(sec&&typeof sec.scrollIntoView==='function')sec.scrollIntoView();}
+function survivalRankPanel(panelSel,tabOverride){
+ const tab=tabOverride||rankScope,cfg=survivalPanelCfg||survivalLastConfig||{content:'country',mode:'flag',level:'countryMaster',region:'世界全体',input:'choice'},boardKey=survivalPanelKey,panel=$(panelSel||'#rankingPanel');
  if(!panel||!activePlayer||!playerAccess())return;if(survivalApplyCarryOver())void save();survivalLastConfig=WMSurvivalRules.normalize(survivalFixedConfig(cfg));session=null;survivalOnline=null;const visit=++survivalVisit,id=activePlayer.id;
- panel.innerHTML='<div id="svRankPanel"></div>';
+ panel.innerHTML=(tab==='personal'?'<h3>間違えるまで</h3>':'')+'<div id="svRankPanel"></div>';
  if(tab==='online'){
   const conds=[];for(const content of WMSurvivalRules.contents)for(const mode of WMSurvivalRules.onlineModes[content]){const variants=content==='heritage'?['all',...Object.keys(heritageKinds)]:['all'];const lvls=content==='country'?['countryStates','countryMaster']:content==='capital'?['countryStates','advanced']:['advanced'];const clvls=content==='mixed'?['countryStates','countryMaster']:['countryMaster'];for(const variant of variants)for(const level of lvls)for(const countryLevel of clvls)conds.push(WMSurvivalRules.normalize({content,mode,level,countryLevel,region:'世界全体',input:'choice',category:'all',kind:content==='heritage'?variant:'all'},true));}
   let initial=survivalLastConfig;
