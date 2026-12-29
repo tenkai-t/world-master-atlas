@@ -20,6 +20,8 @@ const cfg=()=>({content,mode:$('#mode').value,input:$('#input').value,level:$('#
 // narrows 学び方・難易度 to the fixed challenge conditions and starts directly.
 const survivalLevels=content==='country'?{countryStates:COUNTRY_LEVELS.countryStates,countryMaster:COUNTRY_LEVELS.countryMaster}:content==='capital'?{countryStates:'マスター',advanced:'グランドマスター'}:{advanced:THREE_LEVELS.advanced};
 const fullLevels=content==='country'?COUNTRY_LEVELS:content==='capital'?CAPITAL_LEVELS:THREE_LEVELS;
+const levelCount=(k,survival)=>{const g=learningSchema?.countryGroups;if(content==='capital'&&survival&&k==='advanced')return `（${capitals.filter(c=>c.quizEligible).length}件）`;if(!g||!['countryStates','countryRegions','countryMaster'].includes(k))return '';if(content==='country')return `（${k==='countryMaster'?data.length:g[k==='countryStates'?'states':'regions'].length}件）`;if(content==='capital'){const set=k==='countryMaster'?null:new Set(g[k==='countryStates'?'states':'regions']);return `（${capitals.filter(c=>c.quizEligible&&(!set||set.has(c.country))).length}件）`}return ''};
+const decorateLevels=(entries,survival=false)=>Object.fromEntries(Object.entries(entries).map(([k,v])=>[k,v+levelCount(k,survival)]));
 let survivalMode=false;
 const setOptions=(sel,entries,fallback)=>{const cur=sel.value;sel.innerHTML=Object.entries(entries).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');sel.value=entries[cur]!==undefined?cur:fallback};
 const survivalCfg=()=>({content,mode:$('#mode').value,level:$('#level').value,region:'世界全体',input:'choice',category:'all',kind:'all'});
@@ -27,9 +29,9 @@ const officialModes={country:['flag','location'],capital:['capitalName'],terrain
 const officialLevel=content==='country'?'countryMaster':'advanced';
 function update(){applyAnswerPolicy();const pv=$('#practice').value,sv=pv==='survival'||pv==='official'?pv:null;
  if(sv!==survivalMode){survivalMode=sv;
-  if(sv==='survival'){setOptions($('#mode'),Object.fromEntries(WMSurvivalRules.onlineModes[content].map(k=>[k,modes[k]||allLabels()[k]||k])),WMSurvivalRules.defaultMode[content]);setOptions($('#level'),survivalLevels,content==='country'?'countryMaster':'advanced');}
-  else if(sv==='official'){setOptions($('#mode'),Object.fromEntries(officialModes.map(k=>[k,modes[k]||allLabels()[k]||k])),officialModes[0]);setOptions($('#level'),{[officialLevel]:fullLevels[officialLevel]},officialLevel);}
-  else{setOptions($('#mode'),modes,mode);setOptions($('#level'),fullLevels,content==='country'?'c1':'all');}
+  if(sv==='survival'){setOptions($('#mode'),Object.fromEntries(WMSurvivalRules.onlineModes[content].map(k=>[k,modes[k]||allLabels()[k]||k])),WMSurvivalRules.defaultMode[content]);setOptions($('#level'),decorateLevels(survivalLevels,true),content==='country'?'countryMaster':'advanced');}
+  else if(sv==='official'){setOptions($('#mode'),Object.fromEntries(officialModes.map(k=>[k,modes[k]||allLabels()[k]||k])),officialModes[0]);setOptions($('#level'),decorateLevels({[officialLevel]:fullLevels[officialLevel]}),officialLevel);}
+  else{setOptions($('#mode'),modes,mode);setOptions($('#level'),decorateLevels(fullLevels),content==='country'?'c1':'all');}
  }
  const c=cfg(),loc=/Location$/.test(c.mode)||c.mode==='location',fixed=['chooseFlag','heritageCountry','heritageType'].includes(c.mode);
  if(survivalMode){$('#input').value='choice';$('#input').disabled=true;if($('#category')){$('#category').value='all';$('#category').disabled=true}if($('#kind')){$('#kind').value='all';$('#kind').disabled=true}
