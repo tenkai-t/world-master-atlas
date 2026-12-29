@@ -45,10 +45,15 @@ async function myOfficialView(){
   $('#myOfficialList').innerHTML='<div class="list">'+rows.map(r=>`<p>${esc(r.label)}：${r.own?`<b>${r.own.right_count} / ${r.own.question_count}問</b>（${r.own.rank}位）`:'まだ記録がありません'}</p>`).join('')+'</div>';
  }catch(err){if(view==='rankings'&&rankView==='mine'&&visit===rankingVisit&&activePlayer?.id===id&&playerAccess())msg.textContent=err.message}
 }
+async function startOfficial(dept){
+ const id=activePlayer.id,epoch=playerEpoch;playerBusy=true;
+ try{await rankPrepare(id);if(epoch!==playerEpoch||!playerAccess()||activePlayer?.id!==id)return;const r=await apiRank('start',{department:dept});if(epoch!==playerEpoch||!playerAccess()||activePlayer?.id!==id)return;officialRun={...r,localPlayerId:id,departmentId:dept};sessionStorage.setItem('world-master:official',JSON.stringify(officialRun));officialQuestion()}
+ finally{playerBusy=false}
+}
 function wireOfficialPlay(){
  const b=$('#officialStart');if(!b)return;
  b.disabled=isGuest()||navigator.onLine===false;
- b.onclick=async()=>{const id=activePlayer.id,epoch=playerEpoch,visit=rankingVisit,dept=$('#department').value;b.disabled=true;playerBusy=true;try{await rankPrepare(id);if(epoch!==playerEpoch||!playerAccess()||activePlayer?.id!==id||visit!==rankingVisit||view!=='rankings')return;const r=await apiRank('start',{department:dept});if(epoch!==playerEpoch||!playerAccess()||activePlayer?.id!==id)return;officialRun={...r,localPlayerId:id,departmentId:dept};sessionStorage.setItem('world-master:official',JSON.stringify(officialRun));officialQuestion()}catch(err){if($('#officialPlayMessage'))$('#officialPlayMessage').textContent=err.message}finally{playerBusy=false;if(b.isConnected)b.disabled=isGuest()||navigator.onLine===false}};
+ b.onclick=async()=>{b.disabled=true;try{await startOfficial($('#department').value)}catch(err){if($('#officialPlayMessage'))$('#officialPlayMessage').textContent=err.message}finally{if(b.isConnected)b.disabled=isGuest()||navigator.onLine===false}};
  try{const previous=JSON.parse(sessionStorage.getItem('world-master:official')||'null');if(previous?.player&&previous.localPlayerId===activePlayer.id&&previous.version===DATA_VERSION&&previous.question&&!isGuest()&&navigator.onLine!==false){const rb=document.createElement('button');rb.id='resumeOfficial';rb.textContent='中断した公式問題を再開';rb.onclick=()=>{if(!playerAccess())return;officialRun={...previous,sending:false};officialQuestion()};b.parentElement.append(rb)}}catch{}
 }
 function officialRankView(){
