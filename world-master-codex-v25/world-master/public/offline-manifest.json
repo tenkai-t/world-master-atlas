@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "9c8884984c2fcd6e3540",
+  "version": "27bf609a4af1be1f4803",
   "packs": {
     "core": [
       {
@@ -10,8 +10,8 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 359,
-        "sha256": "d9fedf6995cedfaec820b26c19ce8fa212af870d2dbf4f67cc57193783ac41b2"
+        "bytes": 405,
+        "sha256": "0efa6a99ac9a2674c0daccbfb0d6a841e0d8c98113865b23ad81d10d2d601718"
       },
       {
         "url": "/app.js",
@@ -1355,8 +1355,8 @@
       },
       {
         "url": "/expansion.js",
-        "bytes": 53280,
-        "sha256": "a330bb00e0bbee6dd2f1aaaa9c52236fa8a1b8d804d9644844ee6337d6c6f536"
+        "bytes": 53414,
+        "sha256": "3a807d9894753dab4eda93737099c2abbdfce608eb820e05052c022126c3e6fb"
       },
       {
         "url": "/handwriting.js",
@@ -1470,8 +1470,8 @@
       },
       {
         "url": "/player-security.js",
-        "bytes": 42797,
-        "sha256": "cc3a6724e81a879875cf7aff8e16a50be6ae4af7dfeeb5af9100824479ac37eb"
+        "bytes": 42918,
+        "sha256": "46e3e2212d7fd260700156d03245e517335c8f1a4c4c46526cbd0f91f5fdd5dd"
       },
       {
         "url": "/players.js",
