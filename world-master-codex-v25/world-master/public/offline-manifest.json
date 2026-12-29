@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "d07ab36e42166c20e727",
+  "version": "561ab6f9adac8767547c",
   "packs": {
     "core": [
       {
@@ -10,8 +10,8 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 411,
-        "sha256": "a2bde8a87017d3e272df59a411396d0aea25020cc875e16db3649ce9965e13d6"
+        "bytes": 435,
+        "sha256": "647bec2eae3b9d380c48ab337dcf8a2ef5806d5e32cb3a9618bb43e0e40b454e"
       },
       {
         "url": "/app.js",
@@ -1495,8 +1495,8 @@
       },
       {
         "url": "/survival.js",
-        "bytes": 36901,
-        "sha256": "f19711147fde11480ae4c56a6fdbb96e64ca561fcdd281dab64d79c509085248"
+        "bytes": 37033,
+        "sha256": "d9976b584f3c6e9a4a112caf74bcbedd8de6505425a708f5d0ff6c9cb31fdfee"
       }
     ],
     "photos": [
