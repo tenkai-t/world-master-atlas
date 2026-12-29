@@ -126,6 +126,20 @@ const setSel = (x, id, value) => { const s = x.w.document.querySelector(id); s.v
   assert(!modal.includes('正解 /'));
   x.e("country('XSM')");
   assert(x.w.document.querySelector('#modal').textContent.includes('ベルベラ'));
+
+  // Rankings page splits into 自分の記録 / みんなのランキング with no challenge cards.
+  x.e('rankings()');
+  const appText = () => x.w.document.querySelector('#app').textContent;
+  assert(appText().includes('自分の記録') && appText().includes('みんなのランキング'));
+  assert(!appText().includes('挑戦する'));
+  assert(x.w.document.querySelector('#officialStart'));
+  x.w.document.querySelector('[data-rank-view="mine"]').onclick();
+  assert(x.w.document.querySelector('#myOfficial') && x.w.document.querySelector('#myLearning') && x.w.document.querySelector('#mySurvival'));
+  assert(appText().includes('公式挑戦') && appText().includes('学習の記録') && appText().includes('間違えるまで'));
+  x.w.document.querySelector('[data-rank-view="everyone"]').onclick();
+  x.w.document.querySelector('[data-rank-kind="survival"]').onclick();
+  assert(x.w.document.querySelector('[data-rank-scope="online"]') && x.w.document.querySelector('[data-rank-scope="device"]'));
+  assert(!x.w.document.querySelector('[data-rank-scope="personal"]'));
   x.close();
   console.log('PASS setup entrance: survival in each content setup narrows to fixed conditions and starts directly, mixed entrance button, atlas defaults to all 256 with group filter and name search. Simulated browser, not device proof.');
 })().catch(err => { console.error(err); process.exit(1); });
