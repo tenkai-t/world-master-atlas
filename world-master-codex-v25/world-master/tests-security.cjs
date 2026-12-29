@@ -15,7 +15,7 @@ async function launch(store=new Map([['world-master:v1',JSON.stringify(legacy)]]
 async function login(x,id='legacy',pin='1234'){await x.e(`selectPlayer('${id}')`);x.set('loginPin',pin);await x.submit('securityLogin')}
 if(require.main===module)(async()=>{
  const x=await launch(),{e,$,set,submit,store}=x,raw=store.get('world-master:v1');
- assert.equal(e('view'),'players');assert(!$('#playerList [data-edit-player]'));await e("selectPlayer('legacy')");assert($('#modalBody').textContent.includes('先生にパスワード'));assert.equal(e('activePlayer'),null);
+ assert.equal(e('view'),'players');assert(!$('#playerList [data-edit-player]'));await e("selectPlayer('legacy')");assert($('#modalBody').textContent.includes('先生の初期設定'));assert.equal(e('activePlayer'),null);
  // Teacher initialization via actual forms, recovery only emitted once and never in persisted state.
  $('#modal').close();$('#chooseSchoolMode').click();$('#teacherEntry').click();set('setupPin','654321');set('setupPinAgain','654321');await submit('teacherSetup');assert($('.recoveryCode'));const recovery=$('.recoveryCode').textContent;assert.equal(recovery.length,32);assert(!store.get(sk).includes(recovery));assert(!store.get(sk).includes('654321'));assert.equal(store.get('world-master:v1'),raw);
  $('#recoveryDone').click();$('[data-admin-action=pin]').click();set('changedPin','1234');set('changedPinAgain','1234');await submit('passwordChange');assert(JSON.parse(store.get(sk)).players.legacy);$('#modal').close();
@@ -59,10 +59,25 @@ if(require.main===module)(async()=>{
  await h.e(`selectPlayer('${homeSecond}')`);assert.equal(h.e('activePlayer.id'),homeSecond);h.advance(3600000);assert(!h.$('#securityLogin'));assert.equal(h.e('activePlayer.id'),homeSecond);assert.equal(h.e('playerCanAnswer()'),true);
  // Home settings offer the school switch; confirming re-locks the device behind teacher setup.
  h.e('settings()');assert(h.$('#modeToSchool'));h.$('#modeToSchool').click();assert(h.$('#confirmModeSwitch'));await h.$('#confirmModeSwitch').onclick();assert.equal(h.store.get('world-master:usage-mode:v1'),'school');assert.equal(h.e('activePlayer'),null);assert(h.$('#teacherEntry'));
- await h.e("selectPlayer('legacy')");assert(h.$('#modalBody').textContent.includes('先生にパスワード'));assert.equal(h.e('activePlayer'),null);
+ await h.e("selectPlayer('legacy')");assert(h.$('#modalBody').textContent.includes('先生の初期設定'));assert.equal(h.e('activePlayer'),null);
  // After teacher setup, the teacher panel can switch back to home mode and play resumes without PINs.
  h.$('#modal').close();h.$('#teacherEntry').click();h.set('setupPin','654321');h.set('setupPinAgain','654321');await h.submit('teacherSetup');assert(h.$('.recoveryCode'));h.$('#recoveryDone').click();assert(h.$('#modeToHome'));await h.$('#modeToHome').onclick();assert.equal(h.store.get('world-master:usage-mode:v1'),'home');assert(!h.$('#teacherEntry'));await h.e("selectPlayer('legacy')");assert.equal(h.e('activePlayer.id'),'legacy');assert.equal(h.e("db.records['JP:flag'].right"),5);h.close();
- console.log('PASS security: actual HTML scripts; teacher initialization/recovery, existing IDs/data, unset-player restriction, PIN failure/cancel/login, own reauthentication, 68 emoji, A/B isolation/reload, idle lock retains input/hints, persistent throttling, unauthorized management/import guards, guest is temporary without retention, legacy import leaves auth intact, metadata quota safety, own PIN rotation/export secrecy, active-profile reset lock, teacher reset/delete isolation, corrupt security fail-closed, first-run usage-mode chooser, home mode without PINs or idle lock, teacher-gated return to home mode; Node WebCrypto + simulated offline/storage, not device/browser proof');
+ // Bulk add by teacher + first-time PIN self-setup.
+ const bstore=new Map([[ik,JSON.stringify({version:1,players:[{id:'p1',name:'既存',icon:'🌱'}],last:'p1'})],[sk,JSON.stringify({schema:1,players:{p1:fixture('1234')},admin:fixture('654321'),minutes:5})],['world-master:usage-mode:v1','school'],[pk+'p1',JSON.stringify({schema:1,revision:'r1',data:{records:{},history:[],settings:{}}})]]);
+ const b=await launch(bstore);
+ b.$('#teacherEntry').click();b.set('teacherPin','654321');await b.submit('teacherLogin');assert(b.$('#teacherBulkAdd'));
+ b.$('#teacherBulkAdd').click();b.set('bulkNames','たろう\nはなこ\n😀えもじ\n');await b.submit('bulkAddForm');
+ assert(b.$('#modalBody').textContent.includes('2人を追加しました'));
+ const bindex=JSON.parse(bstore.get(ik));assert.equal(bindex.players.length,3);
+ const taro=bindex.players.find(p=>p.name==='たろう');assert(taro.icon);
+ assert(!JSON.parse(bstore.get(sk)).players[taro.id]);
+ b.$('#bulkDone').click();b.$('#modal').close();
+ await b.e(`selectPlayer('${taro.id}')`);assert(b.$('#firstPinForm'));
+ b.set('firstPin','1111');b.set('firstPinAgain','1111');await b.submit('firstPinForm');
+ assert.equal(b.e('activePlayer.id'),taro.id);assert(JSON.parse(bstore.get(sk)).players[taro.id]);
+ await b.e('finishPlayerSwitch()');await login(b,taro.id,'1111');assert.equal(b.e('activePlayer.id'),taro.id);
+ b.close();
+ console.log('PASS security: actual HTML scripts; teacher initialization/recovery, existing IDs/data, bulk add + first-PIN self-setup, PIN failure/cancel/login, own reauthentication, 68 emoji, A/B isolation/reload, idle lock retains input/hints, persistent throttling, unauthorized management/import guards, guest is temporary without retention, legacy import leaves auth intact, metadata quota safety, own PIN rotation/export secrecy, active-profile reset lock, teacher reset/delete isolation, corrupt security fail-closed, first-run usage-mode chooser, home mode without PINs or idle lock, teacher-gated return to home mode; Node WebCrypto + simulated offline/storage, not device/browser proof');
  x.close();y.close();z.close();
 })().catch(err=>{console.error(err);process.exit(1)});
 module.exports={fixture,launch,login};
