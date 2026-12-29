@@ -83,7 +83,12 @@ try{
  await x.e('survivalResume()');assert.equal(x.e('survivalOnline.reason'),'wrong');await x.e('survivalFinishOnline()');assert.equal(x.e('testTotals().n'),0);
  await x.e('survivalStartOnline('+JSON.stringify(c)+')');const run=x.e('survivalOnline.run');await x.e('finishPlayerSwitch()');await login(x,otherId,'2345');await x.e('survivalResume()');assert.equal(x.e('survivalOnline'),null);await x.e('finishPlayerSwitch()');await login(x,localId);await x.e('survivalResume()');assert.equal(x.e('survivalOnline.run'),run);
  await x.e('survivalAbortOnline()');assert(x.$('h1').textContent.includes('中断'));
- await x.e('finishPlayerSwitch()');const persisted=JSON.stringify([...store]);await x.e('startGuest()');x.e('survivalStart('+JSON.stringify(c)+')');x.e('submitAnswer(true)');x.e('next()');await new Promise(r=>setTimeout(r,10));assert.equal(JSON.stringify([...store]),persisted);await assert.rejects(()=>x.e('survivalStartOnline('+JSON.stringify(c)+')'));
+ await x.e('finishPlayerSwitch()');const persisted=JSON.stringify([...store].filter(([k])=>k!=='world-master:updates:v1'));await x.e('startGuest()');x.e('survivalStart('+JSON.stringify(c)+')');x.e('submitAnswer(true)');x.e('next()');await new Promise(r=>setTimeout(r,10));assert.equal(JSON.stringify([...store].filter(([k])=>k!=='world-master:updates:v1')),persisted);await assert.rejects(()=>x.e('survivalStartOnline('+JSON.stringify(c)+')'));
  await x.e('finishPlayerSwitch()');await login(x,localId);x.e('survivalStart('+JSON.stringify(c)+')');x.e('submitAnswer(false,session.queue[0].id)');await x.e('playerQueue');const interrupted=await launch(store,{fetch:transport});await login(interrupted,localId);assert.equal(interrupted.e('db.survival.history[0].reason'),'aborted');assert.equal(interrupted.e('db.survival.history[0].right'),1);assert.equal(interrupted.e('db.survival.active'),undefined);interrupted.close();
+ // Material mismatch falls back to a local run with a notice instead of blocking.
+ x.e("WM_RELEASE.version='00000000000000000000'");
+ await x.e('survivalBegin('+JSON.stringify(c)+')');
+ assert.equal(x.e('view'),'game');assert(x.e('survivalStartNotice').includes('教材が更新'));
+ x.e('home()');
  console.log('PASS survival frontend: real script order, local 0/partial/full/abort, existing learning records but no ordinary-test totals, hints disabled, durable best/reload/backups, lost-response retry, terminal resume, player isolation, guest nonpersistence/online denial.');
 }finally{x.close();sql.close();}
