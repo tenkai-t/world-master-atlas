@@ -111,6 +111,21 @@ const setSel = (x, id, value) => { const s = x.w.document.querySelector(id); s.v
   assert.equal(rows(), 1);
   search.value = ''; search.oninput();
   assert.equal(rows(), 256);
+
+  // Home carries no survival card; entrances live in setup screens/rankings.
+  x.e('home()');
+  assert(!x.w.document.querySelector('button[onclick="survivalSetup()"]'));
+
+  // Country detail shows country information, not learning-record cards.
+  assert.equal(x.e('data.every(c=>countryInfo[c.id]?.text?.length>=40)'), true);
+  x.e("country('JP')");
+  const modal = x.w.document.querySelector('#modal').textContent;
+  assert(modal.includes('島国') && modal.includes('首都') && modal.includes('東京'));
+  assert(modal.includes('難易度') && modal.includes('マスター') && modal.includes('国旗の色'));
+  assert(modal.includes('世界遺産') && modal.includes('古都京都の文化財'));
+  assert(!modal.includes('正解 /'));
+  x.e("country('XSM')");
+  assert(x.w.document.querySelector('#modal').textContent.includes('ベルベラ'));
   x.close();
   console.log('PASS setup entrance: survival in each content setup narrows to fixed conditions and starts directly, mixed entrance button, atlas defaults to all 256 with group filter and name search. Simulated browser, not device proof.');
 })().catch(err => { console.error(err); process.exit(1); });
