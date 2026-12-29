@@ -4409,24 +4409,24 @@
   {
     "id": "AF",
     "path": "assets/flags-native/AF.svg",
-    "width": 900.0,
-    "height": 600.0,
-    "ratio": 1.5,
+    "width": 1000.0,
+    "height": 500.0,
+    "ratio": 2.0,
     "viewBox": [
       0.0,
       0.0,
-      900.0,
-      600.0
+      1000.0,
+      500.0
     ],
-    "source": "https://raw.githubusercontent.com/hampusborgos/country-flags/c09927e63705529bbf59ca6684cd9b23225dddad/svg/af.svg",
-    "adoptedVariant": "Islamic Republic of Afghanistan black-red-green tricolour, 2:3; retained historical/UN-representation variant, distinct from the de facto Islamic Emirate white flag.",
-    "checked": "2026-10-16",
+    "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Taliban.svg",
+    "adoptedVariant": "Islamic Emirate of Afghanistan (Taliban) white flag with black shahada, 1:2; adopted 2026-12-29 per user decision, replacing the Islamic Republic tricolour.",
+    "checked": "2026-12-29",
     "license": "Public domain (upstream README; Wikimedia-derived)",
     "geometry": "rectangular",
-    "sourceRepository": "https://github.com/hampusborgos/country-flags",
+    "sourceRepository": "https://commons.wikimedia.org",
     "ratioConvention": "width / height",
-    "ratioHW": "2:3",
-    "sha256": "df9e4177d2cab1874a2e3323ca5aea20274ca5ed698a3452a3c797d97f9eeb71",
+    "ratioHW": "1:2",
+    "sha256": "3158ede91df0340b592568a4edaeaf13472d4b4889e859d6978dc7fedc3ba241",
     "verification": "SVG parsed; native upstream viewBox/intrinsic dimensions checked, not independent legal certification"
   },
   {
