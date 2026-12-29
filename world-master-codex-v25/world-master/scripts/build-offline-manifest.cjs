@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto');const root=path.join(__dirname,'../public');
 const html=fs.readFileSync(path.join(root,'play.html'),'utf8');
 const scripts=[...html.matchAll(/<script src="([^"?]+)/g)].map(x=>x[1]);
-const core=new Set(['play.html','style.css','manifest.webmanifest',...scripts,...['data','map','terrain','heritage','capitals','flag-ratios','learning-schema','hintbook','hint-coverage','handwriting'].map(n=>'assets/'+n+'.json')]);
+const core=new Set(['play.html','style.css','manifest.webmanifest',...scripts,...['data','map','terrain','heritage','capitals','flag-ratios','learning-schema','hintbook','hint-coverage','handwriting','country-info'].map(n=>'assets/'+n+'.json')]);
 const walk=d=>fs.readdirSync(path.join(root,d),{withFileTypes:true}).flatMap(f=>f.isDirectory()?walk(d+'/'+f.name):[d+'/'+f.name]);
 for(const f of [...walk('assets/flags-native'),...walk('icons/atlas-v1'),...walk('licenses'),...walk('assets/fonts')])if(!/master|original|\.md$/.test(f)||f.startsWith('licenses/'))core.add(f);
 const heritage=JSON.parse(fs.readFileSync(path.join(root,'assets/heritage.json'),'utf8'));
