@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "beedd025ed2e503dafb2",
+  "version": "e029adb351edbf346f10",
   "packs": {
     "core": [
       {
@@ -10,8 +10,8 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 301,
-        "sha256": "8fa1d97ee480d66b4cdd7876b5c011bbae0231144d6a1bc410a13e318b544ec5"
+        "bytes": 339,
+        "sha256": "de838c41baf3c0783c00a99b776df28dba1e1a991b5f5966d0f8132401e371c9"
       },
       {
         "url": "/app.js",
@@ -35,8 +35,8 @@
       },
       {
         "url": "/assets/flag-ratios.json",
-        "bytes": 228746,
-        "sha256": "9d1405a54594b2edaff6566f0a8fb2db94491d4fac84f025b23817ec8edce2f2"
+        "bytes": 228674,
+        "sha256": "205f92f105ed6beeab5f897f387a45ba0dd1280d927ef490be77a6468955551e"
       },
       {
         "url": "/assets/flags-native/AC.svg",
@@ -55,8 +55,8 @@
       },
       {
         "url": "/assets/flags-native/AF.svg",
-        "bytes": 190225,
-        "sha256": "df9e4177d2cab1874a2e3323ca5aea20274ca5ed698a3452a3c797d97f9eeb71"
+        "bytes": 29524,
+        "sha256": "3158ede91df0340b592568a4edaeaf13472d4b4889e859d6978dc7fedc3ba241"
       },
       {
         "url": "/assets/flags-native/AG.svg",
@@ -1335,13 +1335,13 @@
       },
       {
         "url": "/assets/hintbook.json",
-        "bytes": 1150736,
-        "sha256": "bbcfbce0a2b33f460174a494dd5b39102bf0962647451c12a5af44cde726c148"
+        "bytes": 1150700,
+        "sha256": "72e15c5a392feaf03c2111e7ad967b0ae56058b8eb6f164f62c3bea47ead9ea8"
       },
       {
         "url": "/assets/learning-schema.json",
-        "bytes": 43698,
-        "sha256": "d217dc1036242285c19ad29cedcb69af85b38ed200ebc169ab78702145ae5b8e"
+        "bytes": 43685,
+        "sha256": "4420ce28563dd9ba2e16a4d47d43b8a89834f1e406b2b3c4f69ea27099ebb69e"
       },
       {
         "url": "/assets/map.json",
