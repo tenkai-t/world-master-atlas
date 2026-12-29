@@ -133,6 +133,7 @@ const setSel = (x, id, value) => { const s = x.w.document.querySelector(id); s.v
   assert(appText().includes('自分の記録') && appText().includes('みんなのランキング'));
   assert(!appText().includes('挑戦する'));
   assert(x.w.document.querySelector('#officialStart'));
+  assert(!x.w.document.querySelector('[data-rank-kind="learning"]'));
   x.w.document.querySelector('[data-rank-view="mine"]').onclick();
   assert(x.w.document.querySelector('#myOfficial') && x.w.document.querySelector('#myLearning') && x.w.document.querySelector('#mySurvival'));
   assert(appText().includes('公式挑戦') && appText().includes('学習の記録') && appText().includes('間違えるまで'));
