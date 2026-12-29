@@ -3,17 +3,18 @@
 // and みんなのランキング (kind tabs; scope is fixed per kind except survival online/device).
 let rankView='everyone',rankKind='official',rankScope='online',rankingVisit=0;
 const rankViews={mine:'自分の記録',everyone:'みんなのランキング'};
-const rankKinds={official:'公式挑戦',learning:'学習の記録',survival:'間違えるまで'};
+const rankKinds={official:'公式挑戦',survival:'間違えるまで'};
 const rankScopes={online:'オンライン',device:'この端末のみんな'};
-function rankScopeAllowed(kind,scope){return kind==='official'?scope==='online':kind==='learning'?scope==='device':scope==='online'||scope==='device'}
+function rankScopeAllowed(kind,scope){return kind==='official'?scope==='online':scope==='online'||scope==='device'}
 const rankAreas={country:'国・国旗',capital:'首都',terrain:'地形',heritage:'世界遺産',mixed:'総合'};
 function rankingCondition(h){const c=JSON.parse(h.rankKey);return[allLabels()[h.mode]||h.mode,LEVELS[c.level]||c.level||'基本',c.countryLevel?COUNTRY_LEVELS[c.countryLevel]:'',c.region||'世界全体',scopeLabel[c.scope]||c.scope||'',c.category&&c.category!=='all'?terrainCategoryLabel(c.category):'',c.kind&&c.kind!=='all'?heritageKinds[c.kind]||c.kind:'',inputLabel(h.mode,c.input),h.n+'問',c.challenge?challengeLabel(c.challenge):'テスト',c.v===DATA_VERSION?'':'旧条件'].filter(Boolean).join(' / ')}
 function challengeLabel(c){return({time:'タイムアタック',streak:'連続正解'})[c]||c}
 function rankingTable(rows,ownId){if(!rows.length)return '<p>まだ記録がありません。</p>';return `<div class="tableScroll"><table class="rankingTable"><thead><tr><th>順位</th><th>プレイヤー</th><th>正解</th><th>達成日</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.mine||r.id===ownId?'mine':''}"><td>${r.rank||1+rows.filter(x=>x.right>r.right).length}</td><td><span aria-hidden="true">${esc(r.icon||'👤')}</span> ${esc(r.name||r.nickname)}${r.mine||r.id===ownId?' <small>自分</small>':''}</td><td>${r.right} / ${r.n||r.count}</td><td>${r.at===undefined?'—':new Date(r.at).toLocaleDateString('ja-JP')}</td></tr>`).join('')}</tbody></table></div>`}
 rankings=()=>{
  if(!activePlayer||!playerAccess())return home();clearInterval(challengeTimer);view='rankings';rankingVisit++;
- if(!rankScopeAllowed(rankKind,rankScope))rankScope=rankKind==='learning'?'device':'online';
- app.innerHTML=`<button class="back" onclick="home()">← ホーム</button><span class="eyebrow">RANKINGS</span><h1>みんなの記録、自分のベスト。</h1><section class="section" id="rankViewSection"><div class="rankingTabs" role="tablist" aria-label="記録の種類">${Object.entries(rankViews).map(([id,label])=>`<button role="tab" data-rank-view="${id}" aria-selected="${rankView===id}">${label}</button>`).join('')}</div>${rankView==='everyone'?`<div class="rankingTabs" role="tablist" aria-label="ランキングの種類">${Object.entries(rankKinds).map(([id,label])=>`<button role="tab" data-rank-kind="${id}" aria-selected="${rankKind===id}">${label}</button>`).join('')}</div>${rankKind==='survival'?`<div class="rankingTabs" role="tablist" aria-label="ランキングの範囲">${Object.entries(rankScopes).map(([id,label])=>`<button role="tab" data-rank-scope="${id}" aria-selected="${rankScope===id}">${label}</button>`).join('')}</div>`:rankKind==='official'?'<p class="note">公式挑戦の記録はオンラインのみです。</p>':'<p class="note">学習の記録はこの端末に保存されます。</p>'}<section id="rankingPanel" class="card section" role="tabpanel"></section>`:`<section id="myOfficial" class="card section"></section><section id="myLearning" class="card section"></section><section id="mySurvival" class="card section"></section>`}</section>`;
+ if(!rankKinds[rankKind])rankKind='official';
+ if(!rankScopeAllowed(rankKind,rankScope))rankScope='online';
+ app.innerHTML=`<button class="back" onclick="home()">← ホーム</button><span class="eyebrow">RANKINGS</span><h1>みんなの記録、自分のベスト。</h1><section class="section" id="rankViewSection"><div class="rankingTabs" role="tablist" aria-label="記録の種類">${Object.entries(rankViews).map(([id,label])=>`<button role="tab" data-rank-view="${id}" aria-selected="${rankView===id}">${label}</button>`).join('')}</div>${rankView==='everyone'?`<div class="rankingTabs" role="tablist" aria-label="ランキングの種類">${Object.entries(rankKinds).map(([id,label])=>`<button role="tab" data-rank-kind="${id}" aria-selected="${rankKind===id}">${label}</button>`).join('')}</div>${rankKind==='survival'?`<div class="rankingTabs" role="tablist" aria-label="ランキングの範囲">${Object.entries(rankScopes).map(([id,label])=>`<button role="tab" data-rank-scope="${id}" aria-selected="${rankScope===id}">${label}</button>`).join('')}</div>`:rankKind==='official'?'<p class="note">公式挑戦の記録はオンラインのみです。</p>':''}<section id="rankingPanel" class="card section" role="tabpanel"></section>`:`<section id="myOfficial" class="card section"></section><section id="myLearning" class="card section"></section><section id="mySurvival" class="card section"></section>`}</section>`;
  document.querySelectorAll('[data-rank-view]').forEach(b=>b.onclick=()=>{rankView=b.dataset.rankView;rankings()});
  document.querySelectorAll('[data-rank-kind]').forEach(b=>b.onclick=()=>{rankKind=b.dataset.rankKind;rankings()});
  document.querySelectorAll('[data-rank-scope]').forEach(b=>b.onclick=()=>{rankScope=b.dataset.rankScope;rankings()});
@@ -23,7 +24,6 @@ function renderRankView(){
  if(rankView==='mine'){myOfficialView();localRankingPanel(true,'#myLearning');if(typeof survivalRankPanel==='function')survivalRankPanel('#mySurvival','personal');return}
  if(!$('#rankingPanel'))return;
  if(rankKind==='official')officialRankView();
- else if(rankKind==='learning')localRankingPanel(false);
  else if(typeof survivalRankPanel==='function')survivalRankPanel();
 }
 async function myOfficialView(){
@@ -97,7 +97,7 @@ const rankingAPI=apiRank;apiRank=async(action,body)=>{
  const j=await response.json();if(!response.ok)throw Error(j.error||'接続できませんでした');if(epoch!==playerEpoch||activePlayer?.id!==id||!playerAccess())throw Error('本人確認をしてから再開してください。');return j;
 };
 const rankingOfficialAnswer=officialAnswer;officialAnswer=async choice=>{if(!activePlayer||isGuest()||!playerAccess()||officialRun?.localPlayerId!==activePlayer.id||playerBusy)return;playerBusy=true;try{return await rankingOfficialAnswer(choice)}finally{playerBusy=false}};
-window.addEventListener('storage',e=>{if(view==='rankings'&&playerAccess()&&(e.key===PLAYER_INDEX||e.key?.startsWith(PLAYER_PREFIX))&&(rankView==='mine'||rankKind==='learning'||rankKind==='survival'&&rankScope!=='online'))rankings()});
+window.addEventListener('storage',e=>{if(view==='rankings'&&playerAccess()&&(e.key===PLAYER_INDEX||e.key?.startsWith(PLAYER_PREFIX))&&(rankView==='mine'||rankKind==='survival'&&rankScope!=='online'))rankings()});
 
 // Retry previously authorized profile edits after restarting online.
 void rankSyncPending();
