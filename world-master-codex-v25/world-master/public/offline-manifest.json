@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1dcff02916b82966060d",
+  "version": "bc91161e6735ac04c543",
   "packs": {
     "core": [
       {
@@ -10,8 +10,8 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 339,
-        "sha256": "8e72caf2f4085126dd8e93c6148b78147069477e01057fe3b090b94d57c7235c"
+        "bytes": 423,
+        "sha256": "ad26d8cdfccb516b02344754ce90c29e443b9df9dd680abeb7bfa4f626898f8e"
       },
       {
         "url": "/app.js",
@@ -1470,8 +1470,8 @@
       },
       {
         "url": "/player-security.js",
-        "bytes": 39567,
-        "sha256": "5cac8f20f6f05fa7410fefaac0bdc0cb6a1eccce1cdf5914d28a6c6edb9c1c81"
+        "bytes": 42759,
+        "sha256": "467ca3be36d0cef03322632729f58fe94e51c33821eeb134bfe1fd7bc91211f3"
       },
       {
         "url": "/players.js",
