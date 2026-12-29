@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "bc57babd20978a93c075",
+  "version": "18d2a336a4721ae09e06",
   "packs": {
     "core": [
       {
@@ -10,13 +10,13 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 652,
-        "sha256": "e96914899961c18ba24f2211bb0acbd0ae06e6fb547a21e6a62b6c5a0f663a95"
+        "bytes": 708,
+        "sha256": "d859d3e023bfa2ba209d7d574d4a0442245264a214f7242b768a24a4975921bd"
       },
       {
         "url": "/app.js",
-        "bytes": 107010,
-        "sha256": "8874eb465c35c2036d110c22f9bfcb6ca9281626c0f2ad0a5e69b5b1abc36279"
+        "bytes": 107708,
+        "sha256": "2915df6b521f18f06da5ae028ae5f96b062aa451249750dd9c513445bed23beb"
       },
       {
         "url": "/assets/capitals.json",
@@ -1350,8 +1350,8 @@
       },
       {
         "url": "/expansion.js",
-        "bytes": 49004,
-        "sha256": "d9aa45f91bd34e8ac2459641f2f2a55dc3a4812c34df9089d66a4c48218626d9"
+        "bytes": 51435,
+        "sha256": "95811a09fa544484fb846d8cb8fc2ae904c581acd28bdac5719813bcf756510e"
       },
       {
         "url": "/handwriting.js",
@@ -1410,8 +1410,8 @@
       },
       {
         "url": "/learning.js",
-        "bytes": 31072,
-        "sha256": "f528b6187c7bb0d27071500c6eeb13c3c196d2b4ba72bbf3e2e8ac0d6c7b38fe"
+        "bytes": 31110,
+        "sha256": "2392f83bf12b434eda719b3fc2e364c03b877c16e9a31af6cb235418c1cce6eb"
       },
       {
         "url": "/licenses/KanjiCanvas-LICENSE.txt",
@@ -1490,8 +1490,8 @@
       },
       {
         "url": "/survival.js",
-        "bytes": 36370,
-        "sha256": "3b1d4f1bf3033c1f9667c000740b231b0c85dc0161d6283f61a4f367a574e6da"
+        "bytes": 36757,
+        "sha256": "fa4d5c2ac9db150be37f5811d1aa48b1acbb23ada4f8c63d0b38dd5ba080dab0"
       }
     ],
     "photos": [
