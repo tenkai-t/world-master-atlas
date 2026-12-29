@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "26ddd290a58ef2de6f41",
+  "version": "d07ab36e42166c20e727",
   "packs": {
     "core": [
       {
@@ -10,8 +10,8 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 379,
-        "sha256": "0937f43fed523b4934353d52efc8c036be02f2025432f880817253751774e4df"
+        "bytes": 411,
+        "sha256": "a2bde8a87017d3e272df59a411396d0aea25020cc875e16db3649ce9965e13d6"
       },
       {
         "url": "/app.js",
@@ -1355,8 +1355,8 @@
       },
       {
         "url": "/expansion.js",
-        "bytes": 51462,
-        "sha256": "1068167a2fe34f2edbada68cec6ebfa6059df9784cc798184d409b6042ee151f"
+        "bytes": 52830,
+        "sha256": "a666c57bb845e00dcc4f8cdb3417e43ac19203de47d3c795d78bd4cb07316769"
       },
       {
         "url": "/handwriting.js",
@@ -1415,8 +1415,8 @@
       },
       {
         "url": "/learning.js",
-        "bytes": 31110,
-        "sha256": "2392f83bf12b434eda719b3fc2e364c03b877c16e9a31af6cb235418c1cce6eb"
+        "bytes": 31132,
+        "sha256": "754f0f122c386df14641fa53876841dbeb3c59618e29afc346f3c72d736d2e6e"
       },
       {
         "url": "/licenses/KanjiCanvas-LICENSE.txt",
@@ -1480,8 +1480,8 @@
       },
       {
         "url": "/rankings.js",
-        "bytes": 14752,
-        "sha256": "d82ca110ab96f0302c8b5abb5155084ab51c57180054139990fade0150c5eaa9"
+        "bytes": 14764,
+        "sha256": "bdc04c7127af31a9a1e3c5b3b67e6343bb4d0932d3b9ea8447d7f5b3cbc4ac83"
       },
       {
         "url": "/style.css",
@@ -1495,8 +1495,8 @@
       },
       {
         "url": "/survival.js",
-        "bytes": 36480,
-        "sha256": "19e5547e92ca187cf031bd65ed94748627dd5c5ee8e8d5c444da1991816d617d"
+        "bytes": 36901,
+        "sha256": "f19711147fde11480ae4c56a6fdbb96e64ca561fcdd281dab64d79c509085248"
       }
     ],
     "photos": [
