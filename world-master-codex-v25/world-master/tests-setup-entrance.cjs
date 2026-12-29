@@ -76,14 +76,32 @@ const setSel = (x, id, value) => { const s = x.w.document.querySelector(id); s.v
   assert.deepEqual(opts(x, '#level'), ['advanced']);
   assert.equal(x.w.document.querySelector('#category').disabled, true);
 
-  // Review setup offers no survival entrance.
+  // Official challenge entrance: narrows to department modes/level, begin
+  // disabled while offline.
+  x.e("expandedSetup('country','flag')");
+  assert(opts(x, '#practice').includes('official'));
+  x.e('navigator.onLine=false');
+  setSel(x, '#practice', 'official'); form().onchange();
+  assert.deepEqual(opts(x, '#mode'), ['flag', 'location']);
+  assert.deepEqual(opts(x, '#level'), ['countryMaster']);
+  assert(x.w.document.querySelector('#poolInfo').textContent.includes('公式挑戦'));
+  assert.equal(x.w.document.querySelector('#begin').textContent, '公式挑戦を開始');
+  assert.equal(x.w.document.querySelector('#begin').disabled, true);
+  x.e('navigator.onLine=true');
+  setSel(x, '#practice', 'test'); form().onchange();
+  assert(opts(x, '#mode').length > 2);
+
+  // Review setup offers no survival/official entrance.
   x.e("expandedSetup('country','flag',true)");
   assert(!opts(x, '#practice').includes('survival'));
+  assert(!opts(x, '#practice').includes('official'));
 
   // Mixed setup: entrance button opens the survival setup preselected to 総合,
   // and the practice select itself carries no survival option there.
   x.e('mixedSetup()');
   assert(!opts(x, '#practice').includes('survival'));
+  assert(!opts(x, '#practice').includes('official'));
+  assert(x.w.document.querySelector('#mixedOfficial'), 'mixed official entrance button');
   const btn = x.w.document.querySelector('#mixedSurvival');
   assert(btn, 'mixed survival entrance button');
   btn.click();
