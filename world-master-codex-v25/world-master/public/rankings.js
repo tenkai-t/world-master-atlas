@@ -28,7 +28,9 @@ function renderRankView(){
 }
 async function myOfficialView(){
  const panel=$('#myOfficial');if(!panel)return;const visit=rankingVisit,id=activePlayer.id;
- panel.innerHTML='<h3>公式挑戦</h3><p class="note">全100問・オンラインでサーバー採点。部門ごとの自己ベストです。</p><p id="myOfficialMessage" role="status" aria-live="polite"></p><div id="myOfficialList"></div>';
+ panel.innerHTML='<h3>公式挑戦</h3><p class="note">全100問・オンラインでサーバー採点。部門ごとの自己ベストです。途中経過は自分の記録にだけ残ります。</p><p id="myOfficialMessage" role="status" aria-live="polite"></p><div id="myOfficialList"></div><div id="myOfficialHistory"></div>';
+ const hist=(Array.isArray(db.officialHistory)?db.officialHistory:[]).slice(-10).reverse();
+ if(hist.length)$('#myOfficialHistory').innerHTML='<h4>最近の挑戦</h4><div class="list">'+hist.map(h=>`<p>${new Date(h.at).toLocaleDateString('ja-JP')} ${esc(officialDepartments[h.department]||h.department)}：<b>${h.right} / ${h.answered}問正解</b>（${h.complete?'完走':'途中・全'+h.total+'問中'+h.answered+'問まで'}）</p>`).join('')+'</div>';
  const msg=$('#myOfficialMessage');
  if(isGuest()){msg.textContent='ゲストは記録が残りません。';return}
  if(navigator.onLine===false){msg.textContent='オフラインです。接続後に再表示してください。';return}
