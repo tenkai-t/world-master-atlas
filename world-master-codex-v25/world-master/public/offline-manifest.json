@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "fbf85cfd2dd6d547d1e9",
+  "version": "f6e9329eb01a91f1cbf7",
   "packs": {
     "core": [
       {
@@ -10,8 +10,8 @@
       },
       {
         "url": "/app-version.js",
-        "bytes": 456,
-        "sha256": "7d00c049aa3820a650927a25af7f0be28a6e5a5c7b0316b2fc359dd45a794448"
+        "bytes": 363,
+        "sha256": "e8d42cdd49a6706aaa1fae4d6be8d586041852a65f6d92a352234e56ed9dedb1"
       },
       {
         "url": "/app.js",
@@ -1355,8 +1355,8 @@
       },
       {
         "url": "/expansion.js",
-        "bytes": 53414,
-        "sha256": "3a807d9894753dab4eda93737099c2abbdfce608eb820e05052c022126c3e6fb"
+        "bytes": 54203,
+        "sha256": "1790f4a04b66026eb5a7deefc87d304aa64564ad53859801873b8f48d3708ee4"
       },
       {
         "url": "/handwriting.js",
